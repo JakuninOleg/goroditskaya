@@ -1,5 +1,11 @@
 import type { Article } from './articles';
 import type { CaseStudy } from './cases';
+import { site } from './site.ts';
+import { entityIds } from './entities.ts';
+
+export const personalByline = { name: site.name, href: '/o-natale/', id: entityIds.person };
+const teamByline = { name: site.brand, href: '/', id: entityIds.organization };
+export const articleByline = (article: Article) => article.author === 'organization' ? teamByline : personalByline;
 
 export type ArtKind = Article['diagram']|'model'|'review'|'planning'|'asset'|'contracts'|'guarantee'|'research';
 const caseArt:Record<string,ArtKind>={
