@@ -1,5 +1,7 @@
 ---
 import Icon from './Icon.astro';
+import ArticleExample from './ArticleExample.astro';
+import '../styles/articles.css';
 import Emblem from './Emblem.astro';
 import type { Service } from '../data/services';
 import { serviceDelivery } from '../data/service-delivery';
@@ -21,6 +23,7 @@ const roles = [
       <span class="delivery-art"><Emblem name={index===0?'document':index===1?(service.emblem==='review'||service.emblem==='document'?'clarity':service.emblem):'review'}/></span>
       <h3>{item.title}</h3><p>{item.text}</p>
     </article>)}</div>
+    {service.example&&<div id="primer" class="service-example"><ArticleExample example={service.example}/></div>}
   </div></div>
   <div class="delivery-cooperation"><div class="container">
     <div class="delivery-roles-heading"><h3>Как распределяем работу</h3><span class="delivery-role-line" aria-hidden="true"></span></div>

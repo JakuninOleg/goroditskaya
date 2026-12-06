@@ -37,6 +37,6 @@ const structuredData=[{'@context':'https://schema.org','@type':'Article','@id':a
   </div>
   <section class="inner-section container article-related"><h2>Помощь с этой задачей</h2><div class="article-links">{related.map(service=><a href={serviceHref(service.slug)}><h3>{service.short}</h3><p>{service.question}</p><span class="text-link">Состав работы <Icon/></span></a>)}</div></section>
   <RelatedCases services={article.relatedServices} slugs={article.relatedCases} illustrated/>
-  <PageCta title={article.offer.title} text={article.offer.text} service={related[0]?.title}/>
+  <PageCta title={article.offer.title} text={article.offer.text} service={article.offer.subject ?? related[0]?.title} placeholder={article.offer.placeholder}/>
  </div>
 </PageLayout>

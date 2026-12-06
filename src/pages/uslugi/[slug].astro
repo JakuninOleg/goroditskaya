@@ -22,7 +22,7 @@ export function getStaticPaths(){return services.map(service=>({params:{slug:ser
 interface Props { service:Service; }
 const { service }=Astro.props;
 const related=service.related.map(slug=>services.find(s=>s.slug===slug)!).filter(Boolean);
-const contact='#request';
+const entryPoints = service.situations.flatMap(item => item.entry ? [item.entry] : []);
 const origin=Astro.site!;
 const breadcrumbs=[{label:'Услуги',href:'/uslugi/'},{label:service.short}];
 const structuredData=[
@@ -33,7 +33,14 @@ const structuredData=[
 <PageLayout title={service.title} description={service.description} structuredData={structuredData}>
   <section class="inner-hero service-hero"><div class="container"><Breadcrumbs items={breadcrumbs}/><div class="inner-hero-grid"><div>
     <p class="eyebrow">{service.category}</p><h1>{service.title}</h1><p class="inner-lead">{service.lead}</p>
-    <div class="inner-actions"><a class="button button-yellow" href={contact}>Получить консультацию <Icon/></a><a class="text-link" href="#scope">Что входит в работу <Icon/></a></div>
+    <div class="inner-actions">
+      {entryPoints.length ? entryPoints.map((entry, index) => (
+        <a class={index === 0 ? 'button button-yellow' : 'text-link'} href={'#'+entry.id}>{entry.label} <Icon/></a>
+      )) : <>
+        <a class="button button-yellow" href="#request">{service.inquiry?.action ?? 'Получить консультацию'} <Icon/></a>
+        <a class="text-link" href={service.example ? '#primer' : '#scope'}>{service.example ? 'Посмотреть пример' : 'Что входит в работу'} <Icon/></a>
+      </>}
+    </div>
     <div class="inner-meta"><span>С 2003 года в финансах</span><span>По всей России</span></div>
     <a class="service-practice-link" href={caseHref(serviceDelivery[service.slug].proof.slug)}><Emblem name="review"/><div><span>Из практики Натальи</span><strong>{serviceDelivery[service.slug].proof.label}</strong></div><Icon/></a>
   </div><ServiceVisual service={service}/></div></div></section>
@@ -68,5 +75,5 @@ const structuredData=[
   <section class="inner-section container related-section"><p class="eyebrow">Следующий шаг</p><h2>Связанные задачи</h2><div class="related-grid">{related.map(s=><a class="related-card" href={serviceHref(s.slug)}><Emblem name={s.emblem}/><h3>{s.short}</h3><p>{s.question}</p><span class="related-arrow">Подробнее <Icon/></span></a>)}</div></section>
   {service.source&&<div class="container"><p class="service-source">По теме: <a href={service.source.url} target="_blank" rel="noopener noreferrer">{service.source.title}</a></p></div>}
   <RelatedArticles service={service.slug} branded/>
-  <PageCta service={service.title}/>
+  <PageCta title={service.inquiry?.heading} text={service.inquiry?.prompt} placeholder={service.inquiry?.placeholder} service={service.title}/>
 </PageLayout>

@@ -75,3 +75,11 @@
 .service-stories .home-practice .story-card-context,.service-stories .home-practice .story-card-description{margin:0}
 .service-stories .home-practice .story-card-action{align-self:end}
 }
+
+.service-example{max-width:56rem;margin:clamp(2rem,4vw,4rem) auto 0;scroll-margin-top:6rem}
+.service-example figure{margin:0;padding:clamp(1.25rem,3vw,2.5rem);border:1px solid #c4ceb8;border-radius:12px;background:#edf0e5;color:#153e35}
+.service-example h3{margin:0 0 .75rem;color:#153e35;font:500 clamp(1.4rem,3vw,2rem)/1.25 var(--serif)}
+.service-example p{line-height:1.6}
+.service-example .article-example-conclusion{margin:1rem 0 0}
+.service-example td:last-child{font-variant-numeric:tabular-nums}
+.service-situation-rows article[id]{scroll-margin-top:7rem}
