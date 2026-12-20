@@ -1,17 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "goroditskaya.vercel.app"
-        }
-      ],
-      "destination": "https://gorodickaya.ru/:path*",
-      "statusCode": 301
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
