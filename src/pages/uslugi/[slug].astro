@@ -41,6 +41,10 @@ const structuredData=[
         <a class="text-link" href={service.example ? '#primer' : '#scope'}>{service.example ? 'Посмотреть пример' : 'Что входит в работу'} <Icon/></a>
       </>}
     </div>
+    {service.intake && <section class="service-intake" aria-labelledby="service-intake-heading">
+      <h2 id="service-intake-heading">Перед началом восстановления</h2>
+      <dl>{service.intake.map(item=><div><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>
+    </section>}
     <div class="inner-meta"><span>С 2003 года в финансах</span><span>По всей России</span></div>
     <a class="service-practice-link" href={caseHref(serviceDelivery[service.slug].proof.slug)}><Emblem name="review"/><div><span>Из практики Натальи</span><strong>{serviceDelivery[service.slug].proof.label}</strong></div><Icon/></a>
   </div><ServiceVisual service={service}/></div></div></section>
@@ -77,3 +81,11 @@ const structuredData=[
   <RelatedArticles service={service.slug} branded/>
   <PageCta title={service.inquiry?.heading} text={service.inquiry?.prompt} placeholder={service.inquiry?.placeholder} service={service.title}/>
 </PageLayout>
+
+<style>
+  .service-intake{margin-top:24px;padding:17px 18px;border:1px solid var(--line);border-radius:8px;max-width:52ch}
+  .service-intake h2{font-size:clamp(20px,2.4vw,25px);line-height:1.25;margin:0 0 12px}
+  .service-intake dl{display:grid;gap:12px;margin:0}
+  .service-intake dt{font-weight:700;font-size:15px;margin-bottom:3px}
+  .service-intake dd{font-size:14px;line-height:1.55;margin:0;color:var(--muted)}
+</style>
