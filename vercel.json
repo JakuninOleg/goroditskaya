@@ -5,7 +5,7 @@
       "has": [
         {
           "type": "host",
-          "value": "goroditskaya\\.vercel\\.app"
+          "value": "goroditskaya.vercel.app"
         }
       ],
       "destination": "https://gorodickaya.ru/:path*",
