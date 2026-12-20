@@ -49,7 +49,7 @@ const structuredData=[
     <a class="service-practice-link" href={caseHref(serviceDelivery[service.slug].proof.slug)}><Emblem name="review"/><div><span>Из практики Натальи</span><strong>{serviceDelivery[service.slug].proof.label}</strong></div><Icon/></a>
   </div><ServiceVisual service={service}/></div></div></section>
   <ServiceSituations service={service}/>
-  <section class="inner-section container" id="scope"><div class="scope-layout"><div class="scope-intro"><p class="eyebrow">Содержание проекта</p><h2>Что входит в работу</h2><p>До начала проекта определяем задачи, результат и участие вашей команды.</p></div><div class="scope-list">{service.scope.map(s=><article><h3>{s.title}</h3><p>{s.text}</p></article>)}</div></div></section>
+  <section class="inner-section container" id="scope"><div class="scope-layout"><div class="scope-intro"><p class="eyebrow">Содержание проекта</p><h2>Что входит в работу</h2><p>До начала проекта определяем задачи, результат и участие вашей команды.</p></div><div class="scope-list">{service.scope.map(s=><article><h3>{s.title}</h3><p>{s.text}</p>{s.link&&<p><a class="inline-link" href={s.link.href}>{s.link.label}</a></p>}</article>)}</div></div></section>
   <ServiceDelivery service={service}/>
   <section class="inner-section service-workflow" id="work-process" aria-labelledby="workflow-heading"><div class="container">
     <h2 id="workflow-heading">Как строится работа</h2>

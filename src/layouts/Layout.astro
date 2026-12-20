@@ -1,4 +1,5 @@
 ---
+import { mobileHomeHero } from '../data/home-hero';
 import '@fontsource/manrope/cyrillic-400.css';
 import '@fontsource/manrope/cyrillic-500.css';
 import '@fontsource/manrope/cyrillic-600.css';
@@ -43,7 +44,7 @@ const pageStructuredData=[...(!noindex?[{'@context':'https://schema.org','@graph
     <link rel="preload" as="font" type="font/woff2" href={manropeCyrillic} crossorigin/>
     <link rel="preload" as="font" type="font/woff2" href={prataCyrillic} crossorigin/>
     {preloadHero&&<>
-      <link rel="preload" as="image" type="image/avif" media="(max-width:640px)" href="/images/hybrid/hero-executive-v6.avif" fetchpriority="high"/>
+      {mobileHomeHero.map(({media,avif})=><link rel="preload" as="image" type="image/avif" media={media} href={avif} fetchpriority="high"/>)}
       <link rel="preload" as="image" type="image/avif" media="(min-width:641px) and (max-width:1180px)" imagesrcset="/images/hybrid/hero-executive-tablet-v6-768.avif 768w, /images/hybrid/hero-executive-tablet-v6-1024.avif 1024w, /images/hybrid/hero-executive-tablet-v6.avif 1536w" imagesizes="100vw" fetchpriority="high"/>
       <link rel="preload" as="image" type="image/avif" media="(min-width:1181px)" imagesrcset="/images/hybrid/hero-executive-v6-1280.avif 1280w, /images/hybrid/hero-executive-v6-1600.avif 1600w, /images/hybrid/hero-executive-v6.avif 2048w" imagesizes="100vw" fetchpriority="high"/>
     </>}
